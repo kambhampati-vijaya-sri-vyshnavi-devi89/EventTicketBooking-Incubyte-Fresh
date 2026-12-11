@@ -1,11 +1,13 @@
+
 {
   "name": "event-booking-backend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "ts-node-dev --respawn src/server.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
+    "start:render": "node dist/seed.js && node dist/server.js",
     "seed": "ts-node src/seed.ts",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage"
