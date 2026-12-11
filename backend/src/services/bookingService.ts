@@ -1,3 +1,4 @@
+
 import { Db } from '../db';
 import { badRequest, conflict, forbidden, notFound } from '../errors';
 import { BookingRepository } from '../repositories/bookingRepository';
@@ -15,22 +16,34 @@ export class BookingService {
   ) {}
 
   book(userId: number, eventId: number, tickets: unknown): Booking {
-    if (!isWholeNumber(tickets, 1)) throw badRequest('tickets must be a whole number of at least 1');
+    if (!isWholeNumber(tickets, 1)) {
+      throw badRequest('tickets must be a whole number of at least 1');
+    }
 
-    // Throwing inside the transaction rolls everything back, so seats never change on failure.
+    // Throwing inside the transaction rolls everything back,
+    // so seats never change on failure.
     return this.db.transaction(() => {
       const event = this.events.findById(eventId);
+
       if (!event) throw notFound('Event not found');
-      if (new Date(event.dateTime) <= this.now()) throw conflict('This event has already started');
+
+      if (new Date(event.dateTime) <= this.now()) {
+        throw conflict('This event has already started');
+      }
+
       if (tickets > event.seatsAvailable) {
         throw conflict(`Only ${event.seatsAvailable} seat(s) available`);
       }
-      if (!this.events.takeSeats(eventId, tickets)) throw conflict('Not enough seats available');
+
+      if (!this.events.takeSeats(eventId, tickets)) {
+        throw conflict('Not enough seats available');
+      }
+
       return this.bookings.create({
         userId,
         eventId,
         tickets,
-        totalPrice: Math.round(event.price * tickets * 100) / 100, // price snapshot
+        totalPrice: Math.round(event.price * tickets * 100) / 100,
         bookedAt: this.now().toISOString(),
         status: 'CONFIRMED',
       });
@@ -39,22 +52,47 @@ export class BookingService {
 
   listForUser(userId: number): BookingWithEvent[] {
     const now = this.now();
+
     return this.bookings.findByUser(userId).map((b) => ({
       ...b,
       canCancel: b.status === 'CONFIRMED' && new Date(b.event.dateTime) > now,
     }));
   }
 
+  // NEW: Fetch one booking belonging to the logged-in user.
+  getForUser(userId: number, bookingId: number): BookingWithEvent {
+    const found = this.listForUser(userId).find((b) => b.id === bookingId);
+
+    if (!found) {
+      throw notFound('Booking not found');
+    }
+
+    return found;
+  }
+
   cancel(userId: number, bookingId: number): Booking {
     return this.db.transaction(() => {
       const booking = this.bookings.findById(bookingId);
+
       if (!booking) throw notFound('Booking not found');
-      if (booking.userId !== userId) throw forbidden('You can only cancel your own bookings');
-      if (booking.status === 'CANCELLED') throw conflict('Booking is already cancelled');
+
+      if (booking.userId !== userId) {
+        throw forbidden('You can only cancel your own bookings');
+      }
+
+      if (booking.status === 'CANCELLED') {
+        throw conflict('Booking is already cancelled');
+      }
+
       const event = this.events.findById(booking.eventId)!;
-      if (new Date(event.dateTime) <= this.now()) throw conflict('Cannot cancel after the event has started');
+
+      if (new Date(event.dateTime) <= this.now()) {
+        throw conflict('Cannot cancel after the event has started');
+      }
+
       this.bookings.setStatus(bookingId, 'CANCELLED');
       this.events.giveSeats(booking.eventId, booking.tickets);
+
       return this.bookings.findById(bookingId)!;
     })();
   }
