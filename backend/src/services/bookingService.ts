@@ -59,15 +59,19 @@ export class BookingService {
     }));
   }
 
-  // NEW: Fetch one booking belonging to the logged-in user.
+  // GREEN: Fetch one booking and verify ownership.
   getForUser(userId: number, bookingId: number): BookingWithEvent {
-    const found = this.listForUser(userId).find((b) => b.id === bookingId);
+    const booking = this.bookings.findById(bookingId);
 
-    if (!found) {
+    if (!booking) {
       throw notFound('Booking not found');
     }
 
-    return found;
+    if (booking.userId !== userId) {
+      throw forbidden('You can only view your own bookings');
+    }
+
+    return this.listForUser(userId).find((b) => b.id === bookingId)!;
   }
 
   cancel(userId: number, bookingId: number): Booking {
