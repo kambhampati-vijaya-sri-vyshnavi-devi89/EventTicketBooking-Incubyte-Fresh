@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-mist font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline-none ring-2 ring-iris ring-offset-2 ring-offset-mist; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-iris text-white hover:bg-iris-dark; }
+  .btn-ghost { @apply btn bg-white text-ink ring-1 ring-ink/15 hover:ring-ink/40; }
+  .btn-danger { @apply btn bg-white text-coral ring-1 ring-coral/40 hover:bg-coral hover:text-white; }
+  .field { @apply w-full rounded-xl border-0 bg-white px-4 py-2.5 text-sm ring-1 ring-ink/15 placeholder:text-ink/40 focus:ring-2 focus:ring-iris; }
+  .label { @apply mb-1 block text-sm font-medium; }
+}
+
+/* The ticket: a perforated tear line between the details and the price stub. */
+.ticket { position: relative; }
+.ticket-stub {
+  background-image: linear-gradient(to bottom, rgba(13,21,48,.35) 50%, transparent 50%);
+  background-size: 2px 10px;
+  background-repeat: repeat-y;
+  background-position: left center;
+}
+.ticket::before, .ticket::after {
+  content: ''; position: absolute; right: 7.25rem; width: 20px; height: 20px;
+  border-radius: 9999px; background: theme('colors.mist'); z-index: 1;
+}
+.ticket::before { top: -10px; }
+.ticket::after { bottom: -10px; }
+@media (max-width: 639px) {
+  .ticket::before, .ticket::after { display: none; }
+  .ticket-stub { background-image: none; border-top: 2px dashed rgba(13,21,48,.25); }
+}
