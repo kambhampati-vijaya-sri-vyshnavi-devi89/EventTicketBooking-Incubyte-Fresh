@@ -267,7 +267,7 @@ describe('Bookings', () => {
     });
   });
 
-  // NEW TDD TEST: Get one booking
+  // TDD: Get one booking
   describe('get one booking', () => {
     it('returns the booking with event info to its owner', async () => {
       const b = (await book(2)).body;
@@ -285,6 +285,28 @@ describe('Bookings', () => {
           code: 'EVT-1',
         },
       });
+    });
+
+    // CYCLE 2 RED: Another user must receive 403
+    it('forbids another user from viewing the booking', async () => {
+      const b = (await book(1)).body;
+
+      const other = await t.registerUser('other@test.com');
+
+      const res = await t.api
+        .get(`/api/bookings/${b.id}`)
+        .set(t.bearer(other));
+
+      expect(res.status).toBe(403);
+    });
+
+    // Booking does not exist
+    it('returns 404 for a booking that does not exist', async () => {
+      const res = await t.api
+        .get('/api/bookings/999')
+        .set(t.bearer(token));
+
+      expect(res.status).toBe(404);
     });
   });
 });
