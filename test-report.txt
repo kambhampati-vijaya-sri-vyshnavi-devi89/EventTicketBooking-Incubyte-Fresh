@@ -1,0 +1,44 @@
+﻿
+> event-booking-backend@1.0.0 test:coverage
+> jest --runInBand --coverage
+
+node.exe : PASS tests/events.test.ts (14.934 s)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS tests/events.test.ts (14.934 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS tests/bookings.test.ts (9.834 s)
+PASS tests/auth.test.ts
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |    98.3 |    93.13 |   97.53 |   98.55 |                   
+ src                   |   97.59 |     90.9 |   86.66 |     100 |                   
+  app.ts               |   93.75 |    66.66 |      50 |     100 | 24                
+  db.ts                |     100 |      100 |     100 |     100 |                   
+  errors.ts            |     100 |      100 |     100 |     100 |                   
+  validation.ts        |     100 |    94.73 |     100 |     100 | 20                
+ src/middleware        |    90.9 |      100 |     100 |    87.5 |                   
+  auth.ts              |     100 |      100 |     100 |     100 |                   
+  errorHandler.ts      |      75 |      100 |     100 |   66.66 | 7-8               
+ src/repositories      |     100 |    84.61 |     100 |     100 |                   
+  bookingRepository.ts |     100 |      100 |     100 |     100 |                   
+  eventRepository.ts   |     100 |    91.66 |     100 |     100 | 57                
+  userRepository.ts    |     100 |        0 |     100 |     100 | 8                 
+ src/routes            |   98.55 |      100 |     100 |   97.95 |                   
+  authRoutes.ts        |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.ts     |   94.73 |      100 |     100 |   94.73 | 19                
+  eventRoutes.ts       |     100 |      100 |     100 |     100 |                   
+ src/services          |   99.21 |       95 |     100 |   99.05 |                   
+  authService.ts       |     100 |       90 |     100 |     100 | 19,33             
+  bookingService.ts    |   97.61 |     90.9 |     100 |   97.29 | 39                
+  eventService.ts      |     100 |      100 |     100 |     100 |                   
+-----------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        26.857 s, estimated 34 s
+Ran all test suites.
