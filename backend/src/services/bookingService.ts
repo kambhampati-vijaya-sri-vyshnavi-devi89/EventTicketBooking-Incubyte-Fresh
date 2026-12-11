@@ -59,30 +59,15 @@ export class BookingService {
     }));
   }
 
-  // GREEN: Fetch one booking and verify ownership.
+  /** Fetch one booking and verify ownership. */
   getForUser(userId: number, bookingId: number): BookingWithEvent {
-    const booking = this.bookings.findById(bookingId);
-
-    if (!booking) {
-      throw notFound('Booking not found');
-    }
-
-    if (booking.userId !== userId) {
-      throw forbidden('You can only view your own bookings');
-    }
-
+    this.ownedBooking(userId, bookingId);
     return this.listForUser(userId).find((b) => b.id === bookingId)!;
   }
 
   cancel(userId: number, bookingId: number): Booking {
     return this.db.transaction(() => {
-      const booking = this.bookings.findById(bookingId);
-
-      if (!booking) throw notFound('Booking not found');
-
-      if (booking.userId !== userId) {
-        throw forbidden('You can only cancel your own bookings');
-      }
+      const booking = this.ownedBooking(userId, bookingId);
 
       if (booking.status === 'CANCELLED') {
         throw conflict('Booking is already cancelled');
@@ -99,5 +84,13 @@ export class BookingService {
 
       return this.bookings.findById(bookingId)!;
     })();
+  }
+
+  /** Loads a booking and ensures it belongs to the user (404 if missing, 403 if not theirs). */
+  private ownedBooking(userId: number, bookingId: number): Booking {
+    const booking = this.bookings.findById(bookingId);
+    if (!booking) throw notFound('Booking not found');
+    if (booking.userId !== userId) throw forbidden('You can only access your own bookings');
+    return booking;
   }
 }
