@@ -202,16 +202,22 @@ The initial baseline (backend, frontend and the first 75 tests) was generated wi
 
 The sequence is visible in `git log`. This work took the backend from 75 to 78 tests.
 
+
+
 ## 🤖 My AI Usage
-**🛠️ Tools used:** Claude (Anthropic).
 
-**💬 How I used it:**
-- <Describe how you used Claude to understand the assessment and choose the stack and architecture.>
-- <Describe how Claude generated the initial backend, frontend and tests, and how you ran, reviewed and verified them.>
-- <Describe how Claude guided the TDD cycle, the README and the Git workflow.>
+**🛠️ Tools used:** ChatGPT (OpenAI) and Claude (Anthropic).
 
-**🙋 What I did myself:** <Running and testing the app, taking the screenshots, making the Git commits and the TDD cycle, and any fixes you made.>
+**💬 How I used them:**
+- I used Claude mainly for code development, implementing backend features, writing tests, debugging errors, and improving the existing code.
+- I used ChatGPT to understand the assessment requirements, organize the development process, plan the implementation, and understand the project structure and architecture.
+- I used ChatGPT to understand the Red-Green-Refactor approach and break the development work into smaller steps.
 
-**💭 Reflection:** <Your honest view: what AI sped up, what you had to check or correct, and what you learned about transactions, validation and testing.>
+
+**🙋 What I did myself:** I reviewed the generated code, implemented the changes, ran the application and tests, verified the functionality, investigated failures, and made corrections whenever needed. I also managed the Git repository and commits and checked that the implementation met the assessment requirements.
+
+**💭 Reflection:** AI helped me save time and work in a more organized way, especially during implementation and debugging. However, I learned that generated code needs to be reviewed and tested rather than accepted blindly. Through this process, I improved my understanding of TDD, validation, error handling, code refactoring, and writing maintainable code.
+
+
 
 📂 The complete, unedited chat history is in the [`prompts/`](prompts/) folder.
